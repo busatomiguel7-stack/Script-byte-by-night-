@@ -1,0 +1,123 @@
+-- Criar GUI
+local ScreenGui = Instance.new("ScreenGui")
+local Main = Instance.new("Frame")
+local Tabs = Instance.new("Frame")
+local ESPTab = Instance.new("Frame")
+local HacksTab = Instance.new("Frame")
+local ToggleBtn = Instance.new("TextButton")
+
+ScreenGui.Parent = game.CoreGui
+
+Main.Parent = ScreenGui
+Main.Size = UDim2.new(0, 300, 0, 200)
+Main.Position = UDim2.new(0.3, 0, 0.3, 0)
+Main.BackgroundColor3 = Color3.fromRGB(30,30,30)
+Main.Active = true
+Main.Draggable = true
+
+Instance.new("UICorner", Main)
+
+Tabs.Parent = Main
+Tabs.Size = UDim2.new(1, 0, 0, 30)
+Tabs.BackgroundColor3 = Color3.fromRGB(20,20,20)
+
+ESPTab.Parent = Main
+ESPTab.Size = UDim2.new(1, 0, 1, -30)
+ESPTab.Position = UDim2.new(0,0,0,30)
+
+HacksTab.Parent = Main
+HacksTab.Size = ESPTab.Size
+HacksTab.Position = ESPTab.Position
+HacksTab.Visible = false
+
+-- Botões de aba
+local ESPButton = Instance.new("TextButton", Tabs)
+ESPButton.Size = UDim2.new(0.5,0,1,0)
+ESPButton.Text = "ESP"
+
+local HacksButton = Instance.new("TextButton", Tabs)
+HacksButton.Size = UDim2.new(0.5,0,1,0)
+HacksButton.Position = UDim2.new(0.5,0,0,0)
+HacksButton.Text = "Hacks"
+
+-- Trocar abas
+ESPButton.MouseButton1Click:Connect(function()
+    ESPTab.Visible = true
+    HacksTab.Visible = false
+end)
+
+HacksButton.MouseButton1Click:Connect(function()
+    ESPTab.Visible = false
+    HacksTab.Visible = true
+end)
+
+-- BOTÕES ESP
+local function criarBotao(parent, texto, posY)
+    local btn = Instance.new("TextButton", parent)
+    btn.Size = UDim2.new(0.8,0,0,30)
+    btn.Position = UDim2.new(0.1,0,0,posY)
+    btn.Text = texto
+    Instance.new("UICorner", btn)
+    return btn
+end
+
+local espPlayer = criarBotao(ESPTab, "ESP Player", 10)
+local espKiller = criarBotao(ESPTab, "ESP Killer", 50)
+local espGen = criarBotao(ESPTab, "ESP Geradores", 90)
+
+-- ESP Player
+espPlayer.MouseButton1Click:Connect(function()
+    for _,v in pairs(game.Players:GetPlayers()) do
+        if v ~= game.Players.LocalPlayer then
+            local hl = Instance.new("Highlight")
+            hl.Parent = v.Character
+            hl.FillColor = Color3.fromRGB(0,255,0)
+        end
+    end
+end)
+
+-- ESP Killer (exemplo simples)
+espKiller.MouseButton1Click:Connect(function()
+    for _,v in pairs(game.Players:GetPlayers()) do
+        if v.Name:lower():find("killer") then
+            local hl = Instance.new("Highlight")
+            hl.Parent = v.Character
+            hl.FillColor = Color3.fromRGB(255,0,0)
+        end
+    end
+end)
+
+-- ESP Geradores (depende do jogo)
+espGen.MouseButton1Click:Connect(function()
+    for _,v in pairs(workspace:GetDescendants()) do
+        if v.Name:lower():find("generator") then
+            local hl = Instance.new("Highlight")
+            hl.Parent = v
+            hl.FillColor = Color3.fromRGB(255,255,0)
+        end
+    end
+end)
+
+-- BOTÕES HACKS
+local speedBtn = criarBotao(HacksTab, "Super Velocidade", 10)
+
+speedBtn.MouseButton1Click:Connect(function()
+    local plr = game.Players.LocalPlayer
+    if plr.Character and plr.Character:FindFirstChild("Humanoid") then
+        plr.Character.Humanoid.WalkSpeed = 50
+    end
+end)
+
+-- BOTÃO ABRIR/FECHAR
+ToggleBtn.Parent = ScreenGui
+ToggleBtn.Size = UDim2.new(0,100,0,30)
+ToggleBtn.Position = UDim2.new(0,10,0,10)
+ToggleBtn.Text = "Abrir/Fechar"
+
+Instance.new("UICorner", ToggleBtn)
+
+local aberto = true
+ToggleBtn.MouseButton1Click:Connect(function()
+    aberto = not aberto
+    Main.Visible = aberto
+end)
